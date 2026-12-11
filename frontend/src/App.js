@@ -4,7 +4,6 @@ import Hero from './components/Hero';
 import Gallery from './components/Gallery';
 import ContactButton from './components/ContactButton';
 import Nav from './components/Nav';
-import ParticleBackground from './components/ParticleBackground';
 
 function App() {
   const [page, setPage] = useState('Home');
@@ -18,7 +17,7 @@ function App() {
 
   const handleThemeToggle = useCallback((originX, originY) => {
     const newDark = !darkMode;
-    const color = newDark ? '#0D1B2E' : '#E8F1FF';
+    const color = newDark ? '#0C1018' : '#F4F6FA';
     setOverlay({ x: originX, y: originY, color, active: false });
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -39,12 +38,11 @@ function App() {
           style={{ '--ox': `${overlay.x}px`, '--oy': `${overlay.y}px`, background: overlay.color }}
         />
       )}
-      <ParticleBackground />
       {!previewOpen && <Nav activePage={page} onPageChange={setPage} darkMode={darkMode} onThemeToggle={handleThemeToggle} />}
       {page === 'Home' && <Hero />}
-      {page === '3D Models' && <Gallery startIndex={0} count={4} darkMode={darkMode} onPreviewChange={setPreviewOpen} />}
-      {page === 'Interactive' && <Gallery startIndex={4} count={4} darkMode={darkMode} onPreviewChange={setPreviewOpen} />}
-      {page === 'Materials' && <Gallery startIndex={8} count={2} darkMode={darkMode} onPreviewChange={setPreviewOpen} />}
+      {page === '3D Models' && <Gallery startIndex={0} count={4} onPreviewChange={setPreviewOpen} />}
+      {page === 'Interactive' && <Gallery startIndex={4} count={4} onPreviewChange={setPreviewOpen} />}
+      {page === 'Materials' && <Gallery startIndex={8} count={2} onPreviewChange={setPreviewOpen} />}
       {page === 'Contact' && <ContactButton />}
     </div>
   );

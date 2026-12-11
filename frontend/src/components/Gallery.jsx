@@ -10,28 +10,6 @@ if (typeof window !== 'undefined' && !window.splineViewerLoaded) {
   window.splineViewerLoaded = true;
 }
 
-const CARD_GRADIENTS_DARK = [
-  'linear-gradient(145deg, #00102e 0%, #0035aa 50%, #000c22 100%)',
-  'linear-gradient(145deg, #000e3d 0%, #1e40af 50%, #000933 100%)',
-  'linear-gradient(145deg, #000b32 0%, #003db3 50%, #000822 100%)',
-  'linear-gradient(145deg, #000f38 0%, #003db3 50%, #000933 100%)',
-  'linear-gradient(145deg, #00102e 0%, #1e40af 50%, #000a1e 100%)',
-  'linear-gradient(145deg, #00081a 0%, #001e7a 50%, #00040f 100%)',
-  'linear-gradient(145deg, #000e28 0%, #0040a0 50%, #000920 100%)',
-  'linear-gradient(145deg, #000f2e 0%, #2563eb 50%, #000920 100%)',
-];
-
-const CARD_GRADIENTS_LIGHT = [
-  'linear-gradient(145deg, #1e40af 0%, #3b82f6 50%, #1d4ed8 100%)',
-  'linear-gradient(145deg, #1d4ed8 0%, #3b82f6 50%, #2563eb 100%)',
-  'linear-gradient(145deg, #1d4ed8 0%, #60a5fa 50%, #2563eb 100%)',
-  'linear-gradient(145deg, #1540b0 0%, #3b82f6 50%, #1e40af 100%)',
-  'linear-gradient(145deg, #1e40af 0%, #60a5fa 50%, #1d4ed8 100%)',
-  'linear-gradient(145deg, #1d4ed8 0%, #93c5fd 50%, #2563eb 100%)',
-  'linear-gradient(145deg, #1540b0 0%, #60a5fa 50%, #1d4ed8 100%)',
-  'linear-gradient(145deg, #1e40af 0%, #2563eb 50%, #1540b0 100%)',
-];
-
 const ExternalLinkIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -40,8 +18,7 @@ const ExternalLinkIcon = () => (
   </svg>
 );
 
-const Gallery = ({ startIndex = 0, count = 4, darkMode = true, onPreviewChange }) => {
-  const CARD_GRADIENTS = darkMode ? CARD_GRADIENTS_DARK : CARD_GRADIENTS_LIGHT;
+const Gallery = ({ startIndex = 0, count = 4, onPreviewChange }) => {
   const projects = portfolioProjects.slice(startIndex, startIndex + count);
   const [isVisible, setIsVisible] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
@@ -112,31 +89,28 @@ const Gallery = ({ startIndex = 0, count = 4, darkMode = true, onPreviewChange }
       <section ref={galleryRef} className="gallery-section">
         <h2 className="section-label">Gallery</h2>
         <div className={`gallery-grid-two ${isVisible ? 'fade-in' : ''}`}>
-          {projects.map((project, index) => {
-            const gradientIndex = (startIndex + index) % CARD_GRADIENTS.length;
-            return (
-              <div
-                key={project.id}
-                className="work-card"
-                style={{ animationDelay: `${index * 0.1}s` }}
-                onClick={() => openPreview(project)}
-              >
-                <div className="work-image-wrapper">
-                  <div
-                    className="work-preview-bg"
-                    style={{ background: CARD_GRADIENTS[gradientIndex] }}
-                  >
-                    <div className="work-preview-orb" />
-                  </div>
-                  <div className="work-text-overlay">
-                    <h3 className="work-title">{project.title}</h3>
-                    <p className="work-category">{project.category}</p>
-                    <p className="work-description">{project.description}</p>
-                  </div>
-                </div>
+          {projects.map((project) => (
+            <button
+              key={project.id}
+              className="work-card"
+              onClick={() => openPreview(project)}
+            >
+              <div className="work-media">
+                <img
+                  className="work-thumb"
+                  src={`/thumbs/${project.id}.jpg`}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
               </div>
-            );
-          })}
+              <div className="work-meta">
+                <h3 className="work-title">{project.title}</h3>
+                <p className="work-category">{project.category}</p>
+                <p className="work-description">{project.description}</p>
+              </div>
+            </button>
+          ))}
         </div>
       </section>
 
