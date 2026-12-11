@@ -4,6 +4,13 @@ import Hero from './components/Hero';
 import Gallery from './components/Gallery';
 import ContactButton from './components/ContactButton';
 import Nav from './components/Nav';
+import ParticleBackground from './components/ParticleBackground';
+
+const GALLERIES = [
+  { name: '3D Models', startIndex: 0, count: 4 },
+  { name: 'Interactive', startIndex: 4, count: 4 },
+  { name: 'Materials', startIndex: 8, count: 2 },
+];
 
 function App() {
   const [page, setPage] = useState('Home');
@@ -38,11 +45,12 @@ function App() {
           style={{ '--ox': `${overlay.x}px`, '--oy': `${overlay.y}px`, background: overlay.color }}
         />
       )}
+      <ParticleBackground />
       {!previewOpen && <Nav activePage={page} onPageChange={setPage} darkMode={darkMode} onThemeToggle={handleThemeToggle} />}
-      {page === 'Home' && <Hero />}
-      {page === '3D Models' && <Gallery startIndex={0} count={4} onPreviewChange={setPreviewOpen} />}
-      {page === 'Interactive' && <Gallery startIndex={4} count={4} onPreviewChange={setPreviewOpen} />}
-      {page === 'Materials' && <Gallery startIndex={8} count={2} onPreviewChange={setPreviewOpen} />}
+      {page === 'Home' && <Hero galleries={GALLERIES} onNavigate={setPage} />}
+      {GALLERIES.filter(g => g.name === page).map(g => (
+        <Gallery key={g.name} title={g.name} startIndex={g.startIndex} count={g.count} onPreviewChange={setPreviewOpen} />
+      ))}
       {page === 'Contact' && <ContactButton />}
     </div>
   );

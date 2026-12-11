@@ -18,7 +18,7 @@ const ExternalLinkIcon = () => (
   </svg>
 );
 
-const Gallery = ({ startIndex = 0, count = 4, onPreviewChange }) => {
+const Gallery = ({ title = 'Gallery', startIndex = 0, count = 4, onPreviewChange }) => {
   const projects = portfolioProjects.slice(startIndex, startIndex + count);
   const [isVisible, setIsVisible] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
@@ -87,7 +87,10 @@ const Gallery = ({ startIndex = 0, count = 4, onPreviewChange }) => {
   return (
     <>
       <section ref={galleryRef} className="gallery-section">
-        <h2 className="section-label">Gallery</h2>
+        <header className="gallery-header">
+          <h2 className="gallery-title">{title}</h2>
+          <p className="gallery-count">{projects.length} projects</p>
+        </header>
         <div className={`gallery-grid-two ${isVisible ? 'fade-in' : ''}`}>
           {projects.map((project) => (
             <button
@@ -96,6 +99,7 @@ const Gallery = ({ startIndex = 0, count = 4, onPreviewChange }) => {
               onClick={() => openPreview(project)}
             >
               <div className="work-media">
+                <span className="work-index">{String(project.id).padStart(2, '0')}</span>
                 <img
                   className="work-thumb"
                   src={`/thumbs/${project.id}.jpg`}
@@ -103,6 +107,7 @@ const Gallery = ({ startIndex = 0, count = 4, onPreviewChange }) => {
                   loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
+                <span className="work-open">Open <ExternalLinkIcon /></span>
               </div>
               <div className="work-meta">
                 <h3 className="work-title">{project.title}</h3>
